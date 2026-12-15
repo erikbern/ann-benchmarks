@@ -36,6 +36,7 @@ jobs:
           - descartes
           - diskann
           - dolphinnpy
+          - dot_spherical_vecdb
           - elasticsearch
           - elastiknn
           - expann
