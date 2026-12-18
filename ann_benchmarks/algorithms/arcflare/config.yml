@@ -1,0 +1,273 @@
+float:
+  euclidean:
+  - base_args: ['@metric']
+    constructor: ArcFlare
+    disabled: false
+    docker_tag: ann-benchmarks-arcflare
+    module: ann_benchmarks.algorithms.arcflare
+    name: arcflare
+    run_groups:
+      HNSW-SQ4U-M16:
+        arg_groups:
+        - {m: 16, ef_construction: 400, quantization: sq4u, m0: 32, upper_m: 16, pca_dim: -1,
+          reorder_mode: gorder, k_clusters: 32}
+        query_args:
+        - - {ef: 12, rerank_n: 12}
+          - {ef: 14, rerank_n: 16}
+          - {ef: 16, rerank_n: 16}
+          - {ef: 20, rerank_n: 20}
+          - {ef: 24, rerank_n: 24}
+          - {ef: 32, rerank_n: 28}
+          - {ef: 36, rerank_n: 28}
+          - {ef: 40, rerank_n: 32}
+          - {ef: 64, rerank_n: 36}
+          - {ef: 80, rerank_n: 40}
+          - {ef: 120, rerank_n: 56}
+      HNSW-SQ4U-M24:
+        arg_groups:
+        - {m: 24, ef_construction: 400, quantization: sq4u, m0: 48, upper_m: 16, pca_dim: -1,
+          reorder_mode: gorder, k_clusters: 32}
+        query_args:
+        - - {ef: 16, rerank_n: 16}
+          - {ef: 24, rerank_n: 24}
+          - {ef: 26, rerank_n: 24}
+          - {ef: 32, rerank_n: 28}
+          - {ef: 40, rerank_n: 32}
+          - {ef: 64, rerank_n: 40}
+          - {ef: 80, rerank_n: 48}
+          - {ef: 120, rerank_n: 56}
+          - {ef: 160, rerank_n: 64}
+      HNSW-SQ4U-M32:
+        arg_groups:
+        - {m: 32, ef_construction: 400, quantization: sq4u, m0: 64, upper_m: 16, pca_dim: -1,
+          reorder_mode: gorder, k_clusters: 32}
+        query_args:
+        - - {ef: 16, rerank_n: 16}
+          - {ef: 20, rerank_n: 20}
+          - {ef: 24, rerank_n: 24}
+          - {ef: 32, rerank_n: 28}
+          - {ef: 36, rerank_n: 32}
+          - {ef: 40, rerank_n: 32}
+          - {ef: 64, rerank_n: 40}
+          - {ef: 80, rerank_n: 48}
+          - {ef: 92, rerank_n: 52}
+          - {ef: 96, rerank_n: 52}
+          - {ef: 120, rerank_n: 56}
+          - {ef: 160, rerank_n: 64}
+          - {ef: 240, rerank_n: 80}
+          - {ef: 360, rerank_n: 128}
+          - {ef: 512, rerank_n: 192}
+          - {ef: 768, rerank_n: 256}
+          - {ef: 1024, rerank_n: 320}
+      HNSW-SQ4U-M48:
+        arg_groups:
+        - {m: 48, ef_construction: 400, quantization: sq4u, m0: 96, upper_m: 16, pca_dim: 0,
+          reorder_mode: gorder, k_clusters: 32}
+        query_args:
+        - - {ef: 120, rerank_n: 64}
+          - {ef: 240, rerank_n: 96}
+          - {ef: 360, rerank_n: 128}
+          - {ef: 512, rerank_n: 192}
+          - {ef: 768, rerank_n: 256}
+          - {ef: 1024, rerank_n: 320}
+  angular:
+  - base_args: ['@metric']
+    constructor: ArcFlare
+    disabled: false
+    docker_tag: ann-benchmarks-arcflare
+    module: ann_benchmarks.algorithms.arcflare
+    name: arcflare
+    run_groups:
+      HNSW-SQ4U-M24:
+        arg_groups:
+        - {m: 24, ef_construction: 400, quantization: sq4u, m0: 48, upper_m: 16, pca_dim: -1,
+          reorder_mode: gorder, k_clusters: 32}
+        query_args:
+        - - {ef: 16, rerank_n: 16}
+          - {ef: 22, rerank_n: 20}
+          - {ef: 24, rerank_n: 24}
+          - {ef: 32, rerank_n: 28}
+          - {ef: 36, rerank_n: 32}
+          - {ef: 40, rerank_n: 32}
+          - {ef: 64, rerank_n: 40}
+          - {ef: 80, rerank_n: 48}
+          - {ef: 120, rerank_n: 56}
+          - {ef: 200, rerank_n: 64}
+      HNSW-SQ4U-M32:
+        arg_groups:
+        - {m: 32, ef_construction: 400, quantization: sq4u, m0: 64, upper_m: 16, pca_dim: -1,
+          reorder_mode: gorder, k_clusters: 32}
+        query_args:
+        - - {ef: 16, rerank_n: 16}
+          - {ef: 20, rerank_n: 20}
+          - {ef: 24, rerank_n: 24}
+          - {ef: 32, rerank_n: 28}
+          - {ef: 40, rerank_n: 32}
+          - {ef: 64, rerank_n: 40}
+          - {ef: 72, rerank_n: 48}
+          - {ef: 80, rerank_n: 48}
+          - {ef: 120, rerank_n: 56}
+          - {ef: 200, rerank_n: 64}
+          - {ef: 320, rerank_n: 80}
+          - {ef: 480, rerank_n: 128}
+          - {ef: 720, rerank_n: 192}
+          - {ef: 1024, rerank_n: 256}
+          - {ef: 1400, rerank_n: 320}
+      HNSW-SQ4U-M48:
+        arg_groups:
+        - {m: 48, ef_construction: 400, quantization: sq4u, m0: 96, upper_m: 16, pca_dim: 0,
+          reorder_mode: gorder, k_clusters: 32}
+        query_args:
+        - - {ef: 160, rerank_n: 80}
+          - {ef: 320, rerank_n: 128}
+          - {ef: 480, rerank_n: 160}
+          - {ef: 720, rerank_n: 224}
+          - {ef: 1024, rerank_n: 256}
+          - {ef: 1400, rerank_n: 320}
+      HNSW-PDSQ8-M16:
+        arg_groups:
+        - {m: 16, ef_construction: 200, quantization: perdim_sq8, m0: 32, alpha: 1.15,
+          reorder_mode: bfs, k_clusters: 32}
+        query_args:
+        - - {ef: 12, rerank_n: 12}
+          - {ef: 14, rerank_n: 12}
+          - {ef: 16, rerank_n: 12}
+          - {ef: 20, rerank_n: 12}
+          - {ef: 24, rerank_n: 12}
+          - {ef: 32, rerank_n: 12}
+          - {ef: 40, rerank_n: 12}
+          - {ef: 80, rerank_n: 12}
+          - {ef: 120, rerank_n: 12}
+          - {ef: 200, rerank_n: 12}
+      HNSW-PDSQ8-M24:
+        arg_groups:
+        - {m: 24, ef_construction: 200, quantization: perdim_sq8, m0: 32, alpha: 1.15,
+          reorder_mode: bfs, k_clusters: 32}
+        query_args:
+        - - {ef: 12, rerank_n: 12}
+          - {ef: 16, rerank_n: 12}
+          - {ef: 24, rerank_n: 12}
+          - {ef: 40, rerank_n: 12}
+          - {ef: 80, rerank_n: 12}
+          - {ef: 120, rerank_n: 12}
+          - {ef: 200, rerank_n: 12}
+          - {ef: 320, rerank_n: 48}
+          - {ef: 512, rerank_n: 96}
+          - {ef: 800, rerank_n: 160}
+  dot:
+  - base_args: ['@metric']
+    constructor: ArcFlare
+    disabled: false
+    docker_tag: ann-benchmarks-arcflare
+    module: ann_benchmarks.algorithms.arcflare
+    name: arcflare
+    run_groups:
+      HNSW-SQ4U-M24:
+        arg_groups:
+        - {m: 24, ef_construction: 400, quantization: sq4u, m0: 48, upper_m: 16, pca_dim: -1,
+          reorder_mode: gorder, k_clusters: 32}
+        query_args:
+        - - {ef: 16, rerank_n: 16}
+          - {ef: 22, rerank_n: 20}
+          - {ef: 24, rerank_n: 24}
+          - {ef: 32, rerank_n: 28}
+          - {ef: 36, rerank_n: 32}
+          - {ef: 40, rerank_n: 32}
+          - {ef: 64, rerank_n: 40}
+          - {ef: 80, rerank_n: 48}
+          - {ef: 120, rerank_n: 56}
+          - {ef: 200, rerank_n: 64}
+      HNSW-SQ4U-M32:
+        arg_groups:
+        - {m: 32, ef_construction: 400, quantization: sq4u, m0: 64, upper_m: 16, pca_dim: -1,
+          reorder_mode: gorder, k_clusters: 32}
+        query_args:
+        - - {ef: 16, rerank_n: 16}
+          - {ef: 20, rerank_n: 20}
+          - {ef: 24, rerank_n: 24}
+          - {ef: 32, rerank_n: 28}
+          - {ef: 40, rerank_n: 32}
+          - {ef: 64, rerank_n: 40}
+          - {ef: 72, rerank_n: 48}
+          - {ef: 80, rerank_n: 48}
+          - {ef: 120, rerank_n: 56}
+          - {ef: 200, rerank_n: 64}
+          - {ef: 320, rerank_n: 80}
+          - {ef: 480, rerank_n: 128}
+          - {ef: 720, rerank_n: 192}
+          - {ef: 1024, rerank_n: 256}
+          - {ef: 1400, rerank_n: 320}
+      HNSW-SQ4U-M48:
+        arg_groups:
+        - {m: 48, ef_construction: 400, quantization: sq4u, m0: 96, upper_m: 16, pca_dim: 0,
+          reorder_mode: gorder, k_clusters: 32}
+        query_args:
+        - - {ef: 160, rerank_n: 80}
+          - {ef: 320, rerank_n: 128}
+          - {ef: 480, rerank_n: 160}
+          - {ef: 720, rerank_n: 224}
+          - {ef: 1024, rerank_n: 256}
+          - {ef: 1400, rerank_n: 320}
+      HNSW-PDSQ8-M16:
+        arg_groups:
+        - {m: 16, ef_construction: 200, quantization: perdim_sq8, m0: 32, alpha: 1.15,
+          reorder_mode: bfs, k_clusters: 32}
+        query_args:
+        - - {ef: 12, rerank_n: 12}
+          - {ef: 14, rerank_n: 12}
+          - {ef: 16, rerank_n: 12}
+          - {ef: 20, rerank_n: 12}
+          - {ef: 24, rerank_n: 12}
+          - {ef: 32, rerank_n: 12}
+          - {ef: 40, rerank_n: 12}
+          - {ef: 80, rerank_n: 12}
+          - {ef: 120, rerank_n: 12}
+          - {ef: 200, rerank_n: 12}
+      HNSW-PDSQ8-M24:
+        arg_groups:
+        - {m: 24, ef_construction: 200, quantization: perdim_sq8, m0: 32, alpha: 1.15,
+          reorder_mode: bfs, k_clusters: 32}
+        query_args:
+        - - {ef: 12, rerank_n: 12}
+          - {ef: 16, rerank_n: 12}
+          - {ef: 24, rerank_n: 12}
+          - {ef: 40, rerank_n: 12}
+          - {ef: 80, rerank_n: 12}
+          - {ef: 120, rerank_n: 12}
+          - {ef: 200, rerank_n: 12}
+          - {ef: 320, rerank_n: 48}
+          - {ef: 512, rerank_n: 96}
+          - {ef: 800, rerank_n: 160}
+bit:
+  jaccard:
+  - base_args: ['@metric']
+    constructor: ArcFlare
+    disabled: false
+    docker_tag: ann-benchmarks-arcflare
+    module: ann_benchmarks.algorithms.arcflare
+    name: arcflare
+    run_groups:
+      R-48:
+        arg_groups:
+        - {R: 48, nn_k: 64, alpha: 1.05, nnd_iters: 12}
+        query_args:
+        - - {ef: 12, rerank: 0}
+          - {ef: 16, rerank: 0}
+          - {ef: 24, rerank: 0}
+          - {ef: 40, rerank: 0}
+          - {ef: 64, rerank: 0}
+          - {ef: 96, rerank: 0}
+          - {ef: 160, rerank: 0}
+          - {ef: 300, rerank: 0}
+      R-64:
+        arg_groups:
+        - {R: 64, nn_k: 64, alpha: 1.05, nnd_iters: 12}
+        query_args:
+        - - {ef: 16, rerank: 0}
+          - {ef: 24, rerank: 0}
+          - {ef: 40, rerank: 0}
+          - {ef: 64, rerank: 0}
+          - {ef: 96, rerank: 0}
+          - {ef: 160, rerank: 0}
+          - {ef: 300, rerank: 0}
+          - {ef: 500, rerank: 0}
