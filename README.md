@@ -55,6 +55,7 @@ Evaluated
 * [kgn](https://github.com/Henry-yan/kgn)
 * [vsag](https://github.com/antgroup/vsag)
 * [PGVectorScale](https://github.com/timescale/pgvectorscale/tree/main)
+* [DOT Spherical VecDB](https://github.com/Nondual-Observer/dot-spherical-vecdb) ![https://img.shields.io/github/stars/Nondual-Observer/dot-spherical-vecdb?style=social](https://img.shields.io/github/stars/Nondual-Observer/dot-spherical-vecdb?style=social)
 
 Data sets
 =========

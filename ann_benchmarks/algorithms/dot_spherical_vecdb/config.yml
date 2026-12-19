@@ -1,0 +1,24 @@
+float:
+  angular:
+  - base_args: ['@metric']
+    constructor: DotSphericalVecDB
+    disabled: false
+    docker_tag: ann-benchmarks-dot_spherical_vecdb
+    module: ann_benchmarks.algorithms.dot_spherical_vecdb
+    name: dot-spherical-vecdb
+    run_groups:
+      hnsw-4bit-m12:
+        arg_groups:
+        - {mode: "hnsw", M: 12, ef_construction: 128, e8_residual: false, rerank_k: 0}
+        args: {}
+        query_args: [[32, 48, 64, 96, 128, 192, 256]]
+      hnsw-5bit-e8-m16:
+        arg_groups:
+        - {mode: "hnsw", M: 16, ef_construction: 160, e8_residual: true, rerank_k: 160}
+        args: {}
+        query_args: [[32, 48, 64, 96, 128, 160, 192, 256, 384]]
+      ivf-5bit-e8:
+        arg_groups:
+        - {mode: "ivf", nlist: [512, 1024], e8_residual: true, rerank_k: 80}
+        args: {}
+        query_args: [[8, 16, 24, 32, 48, 64, 96], [80, 160]]
