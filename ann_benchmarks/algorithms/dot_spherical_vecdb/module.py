@@ -1,4 +1,4 @@
-"""erikbern/ann-benchmarks adapter for DOT Spherical VecDB v2.3.1 (HNSW-Paley4 & IVF-Paley4)."""
+"""erikbern/ann-benchmarks adapter for DOT Spherical VecDB v2.4.0 (HNSW-Paley4 & IVF-Paley4)."""
 
 from __future__ import annotations
 
