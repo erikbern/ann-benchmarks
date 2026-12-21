@@ -113,12 +113,32 @@ float:
           - {ef: 720, rerank_n: 192}
           - {ef: 1024, rerank_n: 256}
           - {ef: 1400, rerank_n: 320}
+          - {ef: 64, rerank_n: 48, term_eps: 0.10}
+          - {ef: 120, rerank_n: 64, term_eps: 0.10}
+          - {ef: 200, rerank_n: 96, term_eps: 0.15}
+          - {ef: 320, rerank_n: 128, term_eps: 0.10}
+          - {ef: 320, rerank_n: 128, term_eps: 0.15}
       HNSW-SQ4U-M48:
         arg_groups:
         - {m: 48, ef_construction: 400, quantization: sq4u, m0: 96, upper_m: 16, pca_dim: 0,
           reorder_mode: gorder, k_clusters: 32}
         query_args:
-        - - {ef: 160, rerank_n: 80}
+        - - {ef: 200, rerank_n: 48, term_eps: 0.10}
+          - {ef: 200, rerank_n: 48, term_eps: 0.12}
+          - {ef: 200, rerank_n: 48, term_eps: 0.15}
+          - {ef: 200, rerank_n: 64, term_eps: 0.12}
+          - {ef: 280, rerank_n: 48, term_eps: 0.15}
+          - {ef: 320, rerank_n: 96, term_eps: 0.12}
+          - {ef: 320, rerank_n: 96, term_eps: 0.15}
+          - {ef: 480, rerank_n: 64, term_eps: 0.15}
+          - {ef: 480, rerank_n: 64, term_eps: 0.20}
+          - {ef: 480, rerank_n: 128, term_eps: 0.12}
+          - {ef: 480, rerank_n: 128, term_eps: 0.15}
+          - {ef: 640, rerank_n: 64, term_eps: 0.20}
+          - {ef: 640, rerank_n: 128, term_eps: 0.12}
+          - {ef: 640, rerank_n: 128, term_eps: 0.15}
+          - {ef: 900, rerank_n: 160, term_eps: 0.15}
+          - {ef: 160, rerank_n: 80}
           - {ef: 320, rerank_n: 128}
           - {ef: 480, rerank_n: 160}
           - {ef: 720, rerank_n: 224}
@@ -197,12 +217,32 @@ float:
           - {ef: 720, rerank_n: 192}
           - {ef: 1024, rerank_n: 256}
           - {ef: 1400, rerank_n: 320}
+          - {ef: 64, rerank_n: 48, term_eps: 0.10}
+          - {ef: 120, rerank_n: 64, term_eps: 0.10}
+          - {ef: 200, rerank_n: 96, term_eps: 0.15}
+          - {ef: 320, rerank_n: 128, term_eps: 0.10}
+          - {ef: 320, rerank_n: 128, term_eps: 0.15}
       HNSW-SQ4U-M48:
         arg_groups:
         - {m: 48, ef_construction: 400, quantization: sq4u, m0: 96, upper_m: 16, pca_dim: 0,
           reorder_mode: gorder, k_clusters: 32}
         query_args:
-        - - {ef: 160, rerank_n: 80}
+        - - {ef: 200, rerank_n: 48, term_eps: 0.10}
+          - {ef: 200, rerank_n: 48, term_eps: 0.12}
+          - {ef: 200, rerank_n: 48, term_eps: 0.15}
+          - {ef: 200, rerank_n: 64, term_eps: 0.12}
+          - {ef: 280, rerank_n: 48, term_eps: 0.15}
+          - {ef: 320, rerank_n: 96, term_eps: 0.12}
+          - {ef: 320, rerank_n: 96, term_eps: 0.15}
+          - {ef: 480, rerank_n: 64, term_eps: 0.15}
+          - {ef: 480, rerank_n: 64, term_eps: 0.20}
+          - {ef: 480, rerank_n: 128, term_eps: 0.12}
+          - {ef: 480, rerank_n: 128, term_eps: 0.15}
+          - {ef: 640, rerank_n: 64, term_eps: 0.20}
+          - {ef: 640, rerank_n: 128, term_eps: 0.12}
+          - {ef: 640, rerank_n: 128, term_eps: 0.15}
+          - {ef: 900, rerank_n: 160, term_eps: 0.15}
+          - {ef: 160, rerank_n: 80}
           - {ef: 320, rerank_n: 128}
           - {ef: 480, rerank_n: 160}
           - {ef: 720, rerank_n: 224}

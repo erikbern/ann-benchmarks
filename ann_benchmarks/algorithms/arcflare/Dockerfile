@@ -1,6 +1,6 @@
 FROM ann-benchmarks
 
-ARG ARCFLARE_REF=main
+ARG ARCFLARE_REF=d4fba14137b241e6deb42c27f408551f4b09a531
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates \
@@ -22,7 +22,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 RUN pip install --no-cache-dir "scikit-build-core>=1.2.0" "nanobind>=3.1.0"
 
-RUN git clone --depth 1 --branch "${ARCFLARE_REF}" https://github.com/vdaas/ArcFlare.git /tmp/ArcFlare \
+RUN mkdir -p /tmp/ArcFlare \
+    && git -C /tmp/ArcFlare init \
+    && git -C /tmp/ArcFlare remote add origin https://github.com/vdaas/ArcFlare.git \
+    && git -C /tmp/ArcFlare fetch --depth 1 origin "${ARCFLARE_REF}" \
+    && git -C /tmp/ArcFlare checkout FETCH_HEAD \
     && CC=clang-23 CXX=clang++-23 LDFLAGS="-fuse-ld=lld-23" pip install --no-cache-dir --no-build-isolation /tmp/ArcFlare/sdks/python \
     && rm -rf /tmp/ArcFlare
 
