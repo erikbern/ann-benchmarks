@@ -1,6 +1,6 @@
 FROM ann-benchmarks
 
-ARG ARCFLARE_REF=d4fba14137b241e6deb42c27f408551f4b09a531
+ARG ARCFLARE_REF=main
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates \
