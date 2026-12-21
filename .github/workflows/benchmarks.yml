@@ -30,6 +30,7 @@ jobs:
         dataset: [random-xs-20-angular]
         library:
           - annoy
+          - arcflare
           - balltree
           - bruteforce
           - ckdtree
