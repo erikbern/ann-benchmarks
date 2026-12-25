@@ -42,6 +42,7 @@ jobs:
           - faiss
           - flann
           - glass
+          - hnsw_lite
           - hnswlib
           - kdtree
           - kgn
