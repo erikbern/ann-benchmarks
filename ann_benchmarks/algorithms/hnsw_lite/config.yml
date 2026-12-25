@@ -1,0 +1,48 @@
+float:
+  any:
+  - base_args: ['@metric']
+    constructor: HnswLite
+    disabled: false
+    docker_tag: ann-benchmarks-hnsw_lite
+    module: ann_benchmarks.algorithms.hnsw_lite
+    name: hnsw_lite
+    run_groups:
+      M-12:
+        arg_groups: [{M: 12, efConstruction: 500, mmap: true}]
+        args: {}
+        query_args: [[10, 20, 40, 80, 120, 200, 400, 600, 800]]
+      M-16:
+        arg_groups: [{M: 16, efConstruction: 500, mmap: true}]
+        args: {}
+        query_args: [[10, 20, 40, 80, 120, 200, 400, 600, 800]]
+      M-24:
+        arg_groups: [{M: 24, efConstruction: 500, mmap: true}]
+        args: {}
+        query_args: [[10, 20, 40, 80, 120, 200, 400, 600, 800]]
+      M-36:
+        arg_groups: [{M: 36, efConstruction: 500, mmap: true}]
+        args: {}
+        query_args: [[10, 20, 40, 80, 120, 200, 400, 600, 800]]
+      M-48:
+        arg_groups: [{M: 48, efConstruction: 500, mmap: true}]
+        args: {}
+        query_args: [[10, 20, 40, 80, 120, 200, 400, 600, 800]]
+  - base_args: ['@metric']
+    constructor: HnswLite
+    disabled: false
+    docker_tag: ann-benchmarks-hnsw_lite
+    module: ann_benchmarks.algorithms.hnsw_lite
+    name: hnsw_lite-sq8
+    run_groups:
+      SQ8-M-16:
+        arg_groups: [{M: 16, efConstruction: 500, quantization: sq8, rerank: true}]
+        args: {}
+        query_args: [[10, 20, 40, 80, 120, 200, 400, 600, 800]]
+      SQ8-M-24:
+        arg_groups: [{M: 24, efConstruction: 500, quantization: sq8, rerank: true}]
+        args: {}
+        query_args: [[10, 20, 40, 80, 120, 200, 400, 600, 800]]
+      SQ8-M-36:
+        arg_groups: [{M: 36, efConstruction: 500, quantization: sq8, rerank: true}]
+        args: {}
+        query_args: [[10, 20, 40, 80, 120, 200, 400, 600, 800]]
