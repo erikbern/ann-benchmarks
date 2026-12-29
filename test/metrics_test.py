@@ -64,6 +64,20 @@ def test_relative():
     assert rel(exact_queries, run3, DummyMetric()) == pytest.approx(1.75 / 0.85)
 
 
+def test_relative_uses_only_as_many_neighbors_as_the_run():
+    exact = [[1.0, 2.0, 4.0], [2.0, 5.0, 8.0]]
+    assert rel(exact, [[1.0, 2.0], [2.0, 5.0]], DummyMetric()) == pytest.approx(1.0)
+    assert rel(exact, [[1.0, 4.0], [2.0, 8.0]], DummyMetric()) == pytest.approx(1.5)
+    assert rel(exact, [[1.0, 2.0], [2.0, float("inf")]], DummyMetric()) == float("inf")
+
+
+def test_relative_recomputes_cached_full_width_denominator():
+    metrics = DummyMetric()
+    metrics.attrs["rel"] = 0.25
+    assert rel([[1.0, 3.0]], [[1.0]], metrics) == pytest.approx(1.0)
+    assert metrics.attrs["rel"] == pytest.approx(1.0)
+
+
 def test_queries_per_second():
     assert queries_per_second([], {"best_search_time": 0.01}) == 100
 
