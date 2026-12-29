@@ -51,17 +51,19 @@ def epsilon(dataset_distances, run_distances, count, metrics, epsilon=0.01):
 
 
 def rel(dataset_distances, run_distances, metrics):
-    if "rel" not in metrics.attrs:
+    # Older cached ratios used every stored neighbor, even for a top-k run.
+    if "rel" not in metrics.attrs or metrics.attrs.get("rel_version") != 2:
         print("Computing rel metrics")
         total_closest_distance = 0.0
         total_candidate_distance = 0.0
         for true_distances, found_distances in zip(dataset_distances, run_distances):
-            total_closest_distance += np.sum(true_distances)
+            total_closest_distance += np.sum(true_distances[:len(found_distances)])
             total_candidate_distance += np.sum(found_distances)
         if total_closest_distance < 0.01:
             metrics.attrs["rel"] = float("inf")
         else:
             metrics.attrs["rel"] = total_candidate_distance / total_closest_distance
+        metrics.attrs["rel_version"] = 2
     else:
         print("Found cached result")
     return metrics.attrs["rel"]
