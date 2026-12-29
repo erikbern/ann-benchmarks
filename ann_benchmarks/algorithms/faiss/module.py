@@ -13,7 +13,12 @@ class Faiss(BaseANN):
         if self._metric == "angular":
             v /= numpy.linalg.norm(v)
         D, I = self.index.search(numpy.expand_dims(v, axis=0).astype(numpy.float32), n)
-        return I[0]
+        # As in batch queries, omit Faiss padding rather than scoring the
+        # last training vector for a missing neighbor.
+        labels = I[0]
+        if labels.size and labels[-1] == -1:
+            return labels[labels != -1]
+        return labels
 
     def batch_query(self, X, n):
         if self._metric == "angular":
